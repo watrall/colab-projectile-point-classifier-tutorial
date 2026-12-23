@@ -1,0 +1,19 @@
+# How this appears on Learn, the Wunderkammer Labs learning library. Change it here, not in Learn.
+title: Projectile point classification with Colab
+description: Build an image classifier for North American projectile points with Python and TensorFlow. You
+  prepare a dataset, train and test the model, and finish with a small app that identifies new photos.
+topics:
+  - ai-ml
+tools:
+  - Google Colab
+  - TensorFlow
+difficulty: Beginner
+duration: About 3 hours
+license:
+  name: CC BY 4.0 for documentation and Apache 2.0 for code
+  path: LICENSE
+attachments:
+  - path: notebooks/Projectile_Point_Classifier_Colab.ipynb
+    page: README.md
+    label: Projectile point classifier notebook
+    colab: true
