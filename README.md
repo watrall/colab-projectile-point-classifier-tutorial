@@ -207,6 +207,9 @@ We’ll also add caching and prefetching. These speed up training by making sure
 - **Caching** = Storing data in memory so it doesn’t have to be reprocessed repeatedly.
 
 ```python
+# Save the class names now. The next lines change the dataset, and it no longer remembers them.
+class_names = train_ds.class_names
+
 AUTOTUNE = tf.data.AUTOTUNE
 
 def prep(ds):
@@ -238,7 +241,7 @@ model = tf.keras.Sequential([
     base_model,
     tf.keras.layers.GlobalAveragePooling2D(),
     tf.keras.layers.Dropout(0.2),
-    tf.keras.layers.Dense(len(train_ds.class_names), activation='softmax')
+    tf.keras.layers.Dense(len(class_names), activation='softmax')
 ])
 
 model.summary()
@@ -344,8 +347,6 @@ We’ll use **Gradio**, a tool that turns Python functions into simple web inter
 import numpy as np
 import gradio as gr
 
-class_names = train_ds.class_names
-
 def predict(img):
     img = tf.image.resize(img, (IMG_SIZE, IMG_SIZE))
     img = tf.expand_dims(img / 255.0, 0)
@@ -416,7 +417,7 @@ Type:
 ```bash
 python --version
 ```
-You should see something like `Python 3.10.x` (anything 3.8+ is fine).
+You should see something like `Python 3.10.x` (3.10 or newer is best).
 
 > **Note:** *CLI* means *Command-Line Interface*—just a window where you type commands instead of clicking buttons. It’s normal in programming and gives you precise control.
 
@@ -452,7 +453,7 @@ Your prompt should now show `(.venv)`—that means you’re working “inside”
 ### Step D — Get the files into this folder
 Download this repository from GitHub (**Code → Download ZIP**) and unzip it, or clone it. Make sure you can see:
 - `README.md`
-- `Projectile_Point_Classifier_Colab.ipynb`
+- `notebooks/Projectile_Point_Classifier_Colab.ipynb`
 - `requirements.txt`
 - `CITATION.cff`
 
@@ -467,13 +468,15 @@ This fetches the tools your project needs, like TensorFlow, scikit-learn, matplo
 >**Note:** *pip* is Python’s package manager—it downloads and installs libraries for you.
 
 ### Step F — Open and run the notebook
+Two cells work differently on your own computer. Skip the Google Drive cell in Step 1, and in Step 2 change `DRIVE` to the folder that holds your `points` and `points_heldout` folders.
+
 You have two easy options:
 
 **Option 1: VS Code (recommended for beginners)**
 1) Install **Visual Studio Code** (VS Code) from https://code.visualstudio.com/  
 2) Open your project folder in VS Code (`File → Open Folder…`).  
 3) Install the **Python** and **Jupyter** extensions (VS Code will suggest them).  
-4) Open `Projectile_Point_Classifier_Colab.ipynb` in VS Code and click “Run All” (or run cells one by one).
+4) Open `notebooks/Projectile_Point_Classifier_Colab.ipynb` in VS Code and click “Run All” (or run cells one by one).
 
 **Option 2: Jupyter Notebook in your browser**
 ```bash

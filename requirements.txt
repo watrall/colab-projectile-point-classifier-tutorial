@@ -2,7 +2,7 @@
 tensorflow>=2.12
 
 # For building the demo interface
-gradio==4.44.0
+gradio>=5
 
 # For evaluation metrics and confusion matrix
 scikit-learn
@@ -12,6 +12,3 @@ matplotlib
 
 # For image loading and processing
 pillow
-
-# For handling paths and file structures
-pathlib
